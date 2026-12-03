@@ -6,6 +6,14 @@ export default function Home() {
   const [count, setCount] = useState(0)
   const [hovered, setHovered] = useState(false)
 
+  const buttonStyle = {
+    ...styles.button,
+    boxShadow: hovered
+      ? '0 0 30px rgba(99, 102, 241, 0.5)'
+      : '0 10px 20px -5px rgba(99, 102, 241, 0.3)',
+    transform: hovered ? 'translateY(-2px)' : 'translateY(0)',
+  }
+
   useEffect(() => {
     const canvas = document.createElement('canvas')
     canvas.style.position = 'fixed'
@@ -78,7 +86,7 @@ export default function Home() {
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             onClick={() => setCount((c) => c + 1)}
-            style={styles.button}
+            style={buttonStyle}
           >
             {hovered ? '✨ Activated' : 'Click me'}
             <span style={styles.countBadge}>{count}</span>
@@ -207,11 +215,7 @@ const styles = {
     border: 'none',
     borderRadius: '0.75rem',
     cursor: 'pointer',
-    boxShadow: hovered
-      ? '0 0 30px rgba(99, 102, 241, 0.5)'
-      : '0 10px 20px -5px rgba(99, 102, 241, 0.3)',
     transition: 'all 0.25s ease',
-    transform: hovered ? 'translateY(-2px)' : 'translateY(0)',
     gap: '0.5rem',
     display: 'inline-flex',
     alignItems: 'center',
